@@ -17,8 +17,10 @@ command script import /usr/local/opt/chisel/libexec/fblldb.py
 Put a border around views with an ambiguous layout
 
 选项:    
-    --color/-c \<color>; \n 类型: string; A color name such as 'red', 'green', 'magenta', etc.
-    --width/-w \<width>; \n 类型: CGFloat; Desired width of border.
+    --color/-c \<color>;  
+类型:string; A color name such as 'red', 'green', 'magenta', etc.
+    --width/-w \<width>;  
+类型:CGFloat; Desired width of border.
 
 语法: alamborder [--color=color] [--width=width]
 
@@ -31,7 +33,9 @@ Removes the border around views with an ambiguous layout
 Set a breakpoint for a relative address within the framework/library that's currently running. This does the work of finding the offset for the framework/library and sliding your address accordingly.
 
 参数:   
-\<address>; \n 类型: string; Address within the currently running framework to set a breakpoint on.
+\<address>; 
+ 
+类型:string; Address within the currently running framework to set a breakpoint on.
 
 语法: binside \<address>
 
@@ -39,7 +43,8 @@ Set a breakpoint for a relative address within the framework/library that's curr
 Set a breakpoint for a selector on a class, even if the class itself doesn't override that selector. It walks the hierarchy until it finds a class that does implement the selector and sets a conditional breakpoint there.
 
 参数:   
-\<expression>; \n 类型: string; Expression to set a breakpoint on, e.g. "-[MyView setFrame:]", "+[MyView awesomeClassMethod]" or "-[0xabcd1234 setFrame:]"
+\<expression>;  
+类型:string; Expression to set a breakpoint on, e.g. "-[MyView setFrame:]", "+[MyView awesomeClassMethod]" or "-[0xabcd1234 setFrame:]"
 
 语法: bmessage \<expression>
 
@@ -47,11 +52,14 @@ Set a breakpoint for a selector on a class, even if the class itself doesn't ove
 Draws a border around \<viewOrLayer>. Color and width can be optionally provided.
 
 参数:   
-\<viewOrLayer>; \n 类型: UIView/NSView/CALayer *; The view/layer to border. NSViews must be layer-backed.
+\<viewOrLayer>;  
+类型:UIView/NSView/CALayer *; The view/layer to border. NSViews must be layer-backed.
 
 选项:    
-    --color/-c \<color>; \n 类型: string; A color name such as 'red', 'green', 'magenta', etc.
-    --width/-w \<width>; \n 类型: CGFloat; Desired width of border.
+    --color/-c \<color>;  
+类型:string; A color name such as 'red', 'green', 'magenta', etc.
+    --width/-w \<width>;  
+类型:CGFloat; Desired width of border.
 
 语法: border [--color=color] [--width=width] \<viewOrLayer>
 
@@ -64,7 +72,8 @@ Force Core Animation to flush. This will 'repaint' the UI but also may mess with
 Find the views whose accessibility labels match labelRegex and puts the address of the first result on the clipboard.
 
 参数:   
-\<labelRegex>; \n 类型: string; The accessibility label regex to search the view hierarchy for.
+\<labelRegex>;  
+类型:string; The accessibility label regex to search the view hierarchy for.
 
 语法: fa11y \<labelRegex>
 
@@ -72,7 +81,8 @@ Find the views whose accessibility labels match labelRegex and puts the address 
 Quickly show and hide a view to quickly help visualize where it is.
 
 参数:   
-\<viewOrLayer>; \n 类型: UIView/NSView*; The view to flicker.
+\<viewOrLayer>;  
+类型:UIView/NSView*; The view to flicker.
 
 语法: flicker \<viewOrLayer>
 
@@ -80,7 +90,8 @@ Quickly show and hide a view to quickly help visualize where it is.
 Find the views whose class names match classNameRegex and puts the address of first on the clipboard.
 
 参数:   
-\<classNameRegex>; \n 类型: string; The view-class regex to search the view hierarchy for.
+\<classNameRegex>;  
+类型:string; The view-class regex to search the view hierarchy for.
 
 语法: fv \<classNameRegex>
 
@@ -88,8 +99,10 @@ Find the views whose class names match classNameRegex and puts the address of fi
 Find the view controllers whose class names match classNameRegex and puts the address of first on the clipboard.
 
 选项:    
-    --name/-n \<classNameRegex>; \n 类型: string; The view-controller-class regex to search the view controller hierarchy for.
-    --view/-v \<view>; \n 类型: UIView; This function will print the View Controller that owns this view.
+    --name/-n \<classNameRegex>;  
+类型:string; The view-controller-class regex to search the view controller hierarchy for.
+    --view/-v \<view>;  
+类型:UIView; This function will print the View Controller that owns this view.
 
 语法: fvc [--name=classNameRegex] [--view=view]
 
@@ -97,7 +110,8 @@ Find the view controllers whose class names match classNameRegex and puts the ad
 Hide a view or layer.
 
 参数:   
-\<viewOrLayer>; \n 类型: UIView/NSView/CALayer *; The view/layer to hide.
+\<viewOrLayer>;  
+类型:UIView/NSView/CALayer *; The view/layer to hide.
 
 语法: hide \<viewOrLayer>
 
@@ -105,11 +119,14 @@ Hide a view or layer.
 Add a transparent rectangle to the window to reveal a possibly obscured or hidden view or layer's bounds
 
 参数:   
-\<viewOrLayer>; \n 类型: UIView/NSView/CALayer *; The view/layer to mask.
+\<viewOrLayer>;  
+类型:UIView/NSView/CALayer *; The view/layer to mask.
 
 选项:    
-    --color/-c \<color>; \n 类型: string; A color name such as 'red', 'green', 'magenta', etc.
-    --alpha/-a \<alpha>; \n 类型: CGFloat; Desired alpha of mask.
+    --color/-c \<color>;  
+类型:string; A color name such as 'red', 'green', 'magenta', etc.
+    --alpha/-a \<alpha>;  
+类型:CGFloat; Desired alpha of mask.
 
 语法: mask [--color=color] [--alpha=alpha] \<viewOrLayer>
 
@@ -117,7 +134,8 @@ Add a transparent rectangle to the window to reveal a possibly obscured or hidde
 Print the Auto Layout trace for the given view. Defaults to the key window.
 
 参数:   
-\<view>; \n 类型: UIView *; The view to print the Auto Layout trace for.
+\<view>;  
+类型:UIView *; The view to print the Auto Layout trace for.
 
 语法: paltrace \<view>
 
@@ -140,7 +158,8 @@ Print the visible cells of the highest table view in the hierarchy.
 Print the inheritance starting from an instance of any class.
 
 参数:   
-\<object>; \n 类型: id; The instance to examine.
+\<object>;  
+类型:id; The instance to examine.
 
 语法: pclass \<object>
 
@@ -148,7 +167,8 @@ Print the inheritance starting from an instance of any class.
 Show the internals of an object by dereferencing it as a pointer.
 
 参数:   
-\<object>; \n 类型: id; Object expression to be evaluated.
+\<object>;  
+类型:id; Object expression to be evaluated.
 
 语法: pinternals \<object>
 
@@ -166,8 +186,10 @@ NOTE: Sadly this is currently only implemented on x86.
 Print the value of an object's named instance variable.
 
 参数:  
-\<object>; \n 类型: id; Object expression to be evaluated.
-\<ivarName>; \n 类型: ; Name of instance variable to print.
+\<object>;  
+类型:id; Object expression to be evaluated.
+\<ivarName>;  
+类型:; Name of instance variable to print.
 
 语法: pivar \<object> \<ivarName>
 
@@ -175,7 +197,8 @@ Print the value of an object's named instance variable.
 Print out the value of the key path expression using -valueForKeyPath:
 
 参数:  
-\<keypath>; \n 类型: NSString *; The keypath to print
+\<keypath>;  
+类型:NSString *; The keypath to print
 
 语法: pkp \<keypath>
 
@@ -183,7 +206,8 @@ Print out the value of the key path expression using -valueForKeyPath:
 Print the responder chain starting from a specific responder.
 
 参数:  
-\<startResponder>; \n 类型: UIResponder *; The responder to use to start walking the chain.
+\<startResponder>;  
+类型:UIResponder *; The responder to use to start walking the chain.
 
 语法: presponder \<startResponder>
 
@@ -196,7 +220,8 @@ Print the highest table view in the hierarchy.
 Print the recursion description of \<aViewController>.
 
 参数:  
-\<aViewController>; \n 类型: UIViewController*; The view controller to print the description of.
+\<aViewController>;  
+类型:UIViewController*; The view controller to print the description of.
 
 语法: pvc \<aViewController>
 
@@ -205,11 +230,13 @@ Print the recursion description of \<aView>.
 打印视图的层级结构：
 
 Arguments 参数:  
-    \<aView>; \n 类型: UIView*/NSView*; The view to print the description of.
+    \<aView>;  
+类型:UIView*/NSView*; The view to print the description of.
 
 Options 选项:    
     --up/-u ; Print only the hierarchy directly above the view, up to its window.
-    --depth/-d \<depth>; \n 类型: int; Print only to a given depth. 0 indicates infinite depth.
+    --depth/-d \<depth>;  
+类型:int; Print only to a given depth. 0 indicates infinite depth.
 
 语法: pviews [--up] [--depth=depth] \<aView>
 
@@ -229,7 +256,8 @@ layer = <CALayer: 0x7fd5b6946e20>>
 Show a view or layer.
 
 参数:  
-\<viewOrLayer>; \n 类型: UIView/NSView/CALayer *; The view/layer to show.
+\<viewOrLayer>;  
+类型:UIView/NSView/CALayer *; The view/layer to show.
 
 语法: show \<viewOrLayer>
 
@@ -242,7 +270,8 @@ Log tapped view to the console.
 Removes border around \<viewOrLayer>.
 
 参数:  
-\<viewOrLayer>; \n 类型: UIView/NSView/CALayer *; The view/layer to unborder.
+\<viewOrLayer>;  
+类型:UIView/NSView/CALayer *; The view/layer to unborder.
 
 语法: unborder \<viewOrLayer>
 
@@ -250,7 +279,8 @@ Removes border around \<viewOrLayer>.
 Remove mask from a view or layer
 
 参数:  
-\<viewOrLayer>; \n 类型: UIView/CALayer *; The view/layer to mask.
+\<viewOrLayer>;  
+类型:UIView/CALayer *; The view/layer to mask.
 
 语法: unmask \<viewOrLayer>
 
@@ -258,7 +288,8 @@ Remove mask from a view or layer
 Open a UIImage, CGImageRef, UIView, or CALayer in Preview.app on your Mac.
 
 参数:  
-\<target>; \n 类型: (id); The object to visualize.
+\<target>;  
+类型:(id); The object to visualize.
 
 语法: visualize \<target>
 
@@ -266,7 +297,8 @@ Open a UIImage, CGImageRef, UIView, or CALayer in Preview.app on your Mac.
 Interactively search for a view by walking the hierarchy.
 
 参数:  
-\<view>; \n 类型: UIView*; The view to border.
+\<view>;  
+类型:UIView*; The view to border.
 
 语法: vs \<view>
 
@@ -274,7 +306,9 @@ Interactively search for a view by walking the hierarchy.
 Set a watchpoint for an object's instance variable.
 
 参数:  
-\<object>; \n 类型: id; Object expression to be evaluated.
-\<ivarName>; \n 类型: ; Name of the instance variable to watch.
+\<object>;  
+类型:id; Object expression to be evaluated.
+\<ivarName>;  
+类型:; Name of the instance variable to watch.
 
 语法: wivar \<object> \<ivarName>
