@@ -34,7 +34,8 @@ Removes the border around views with an ambiguous layout
 语法: alamunborder
 
 ## binside   
-Set a breakpoint for a relative address within the framework/library that's currently running. This does the work of finding the offset for the framework/library and sliding your address accordingly.
+Set a breakpoint for a relative address within the framework/library that's currently running. This does the work of finding the offset for the framework/library and sliding your address accordingly.   
+设置当前正在运行的框架/库中的相对地址的断点。这样做的工作找到的框架/库的偏移量，并相应地滑动您的地址。
 
 参数:   
 \<address>;
@@ -46,7 +47,8 @@ Address within the currently running framework to set a breakpoint on.
 语法: binside \<address>
 
 ## bmessage  
-Set a breakpoint for a selector on a class, even if the class itself doesn't override that selector. It walks the hierarchy until it finds a class that does implement the selector and sets a conditional breakpoint there.
+Set a breakpoint for a selector on a class, even if the class itself doesn't override that selector. It walks the hierarchy until it finds a class that does implement the selector and sets a conditional breakpoint there.   
+设置类的选择器的断点，即使类本身不覆盖该选择器。它走层次结构，直到它找到一个类，实现了选择器，并设置有条件断点。
 
 参数:   
 \<expression>;
@@ -81,23 +83,27 @@ Desired width of border.
 语法: border [--color=color] [--width=width] \<viewOrLayer>
 
 ## caflush
-Force Core Animation to flush. This will 'repaint' the UI but also may mess with ongoing animations.
+Force Core Animation to flush. This will 'repaint' the UI but also may mess with ongoing animations.   
+强制核心动画刷新。这将重新绘制的UI还可以把正在进行的动作。
 
 语法: caflush
 
 ## fa11y
-Find the views whose accessibility labels match labelRegex and puts the address of the first result on the clipboard.
+Find the views whose accessibility labels match labelRegex and puts the address of the first result on the clipboard.   
+发现意见的可达性标签匹配labelregex提出的第一个结果的地址在剪贴板上。
 
 参数:   
 \<labelRegex>;
 
 类型:string;
-The accessibility label regex to search the view hierarchy for.
+The accessibility label regex to search the view hierarchy for.  
+可达性标签的正则表达式搜索视图层次结构。
 
 语法: fa11y \<labelRegex>
 
 ## flicker
-Quickly show and hide a view to quickly help visualize where it is.
+Quickly show and hide a view to quickly help visualize where it is.  
+快速显示和隐藏一个视图，快速帮助可视化它在哪里。
 
 参数:   
 \<viewOrLayer>;
@@ -108,8 +114,9 @@ The view to flicker.
 语法: flicker \<viewOrLayer>
 
 ## fv
-Find the views whose class names match classNameRegex and puts the address of first on the clipboard.
+Find the views whose class names match classNameRegex and puts the address of first on the clipboard.  
 通过类名搜索当前内存中存在的view和viewController实例，支持正则搜索
+
 参数:   
 \<classNameRegex>;
 
@@ -119,8 +126,9 @@ The view-class regex to search the view hierarchy for.
 语法: fv \<classNameRegex>
 
 ## fvc 
-Find the view controllers whose class names match classNameRegex and puts the address of first on the clipboard.
+Find the view controllers whose class names match classNameRegex and puts the address of first on the clipboard.  
 通过类名搜索当前内存中存在的view和viewController实例，支持正则搜索
+
 选项:    
 --name/-n \<classNameRegex>;
 
@@ -153,8 +161,9 @@ The view/layer to hide.
 
 
 ## mask
-Add a transparent rectangle to the window to reveal a possibly obscured or hidden view or layer's bounds
+Add a transparent rectangle to the window to reveal a possibly obscured or hidden view or layer's bounds   
 向窗口添加透明矩形，以显示可能隐藏或隐藏的视图或图层的边界
+
 参数:   
 \<viewOrLayer>;
 
@@ -174,8 +183,9 @@ Desired alpha of mask.
 语法: mask [--color=color] [--alpha=alpha] \<viewOrLayer>
 
 ## paltrace 
-Print the Auto Layout trace for the given view. Defaults to the key window.
+Print the Auto Layout trace for the given view. Defaults to the key window.   
 打印给定视图的自动布局跟踪。默认是key window
+
 参数:   
 \<view>;
 
@@ -185,23 +195,27 @@ The view to print the Auto Layout trace for.
 语法: paltrace \<view>
 
 ## panim
-Prints if the code is currently execution with a UIView animation block.
-代码打印操作：当一个UIView动画块执行时。
+Prints if the code is currently execution with a UIView animation block.   
+代码打印操作：当一个UIView动画块执行时。   
+
 语法: panim
 
 ## pca       
-Print layer tree from the perspective of the render server.
+Print layer tree from the perspective of the render server.   
 从渲染服务器的角度打印图层树。
+
 语法: pca
 
 ## pcells    
-Print the visible cells of the highest table view in the hierarchy.
+Print the visible cells of the highest table view in the hierarchy.    
 在视图结构中，打印tableView中可见cell。
+
 语法: pcells
 
 ## pclass    
-Print the inheritance starting from an instance of any class.
-从任何类的实例打印继承。
+Print the inheritance starting from an instance of any class.   
+从任何类的实例打印继承。 
+
 参数:   
 \<object>;
 
@@ -211,7 +225,7 @@ The instance to examine.
 语法: pclass \<object>
 
 ## pinternals
-Show the internals of an object by dereferencing it as a pointer.
+Show the internals of an object by dereferencing it as a pointer.  
 通过引用它的指针显示一个物体的内部。
 
 参数:   
@@ -223,7 +237,7 @@ Object expression to be evaluated.
 语法: pinternals \<object>
 
 ## pinvocation
-Print the stack frame, receiver, and arguments of the current invocation. It will fail to print all arguments if any arguments are variadic (varargs).
+Print the stack frame, receiver, and arguments of the current invocation. It will fail to print all arguments if any arguments are variadic (varargs).  
 打印当前调用的堆栈帧、接收器和参数。它将无法打印所有参数如果任何参数变长（变）。
 
 NOTE: Sadly this is currently only implemented on x86.
@@ -278,8 +292,9 @@ Print the highest table view in the hierarchy.
 语法: ptv
 
 ## pvc    
-Print the recursion description of \<aViewController>.
+Print the recursion description of \<aViewController>.   
 打印viewController控制器层级结构。
+
 参数:  
 \<aViewController>;
 
@@ -343,8 +358,9 @@ layer = <CALayer: 0x7fd5b6946e20>>
 ```
 
 ## show    
-Show a view or layer.
-显示和隐藏一个指定的 UIView
+Show a view or layer.   
+显示和隐藏一个指定的 UIView   
+
 参数:  
 \<viewOrLayer>;
 
@@ -381,8 +397,9 @@ The view/layer to mask.
 语法: unmask \<viewOrLayer>
 
 ## visualize  
-Open a UIImage, CGImageRef, UIView, or CALayer in Preview.app on your Mac.
+Open a UIImage, CGImageRef, UIView, or CALayer in Preview.app on your Mac.  
 使用预览.app打开:UImageView CGImageRef UIView CALayer
+
 参数:  
 \<target>;
 
