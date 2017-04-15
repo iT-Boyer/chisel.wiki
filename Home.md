@@ -1,5 +1,15 @@
-# Commands
+# 安装：
+   1. brew update
+   2. brew install chisel
+如果已经安装，可更新最新版本
+   brew upgrade chisel 
+安装目录：
+   /usr/local/opt/chisel/libexec/fblldb.py
+配置`~/.lldbinit`
+   command script import /usr/local/opt/chisel/libexec/fblldb.py
 
+# 命令行
+## [打印视图层级](#pviews)
 ## alamborder
 Put a border around views with an ambiguous layout
 
