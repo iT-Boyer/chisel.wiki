@@ -6,13 +6,44 @@
 brew upgrade chisel 
 
 安装目录：
+```shell
 /usr/local/opt/chisel/libexec/fblldb.py
+```
 
 配置`~/.lldbinit`
+```shell
 command script import /usr/local/opt/chisel/libexec/fblldb.py
+```
 
 # 命令行
-## [打印视图层级](#pviews)
+* [隐藏一个视图/图层](#hide)
+* [显示一个视图/图层](#show)
+* [查看视图位置](#flicker)
+* [支持正则查找内存视图实例](#fv)
+* [支持正则查找控制器实例](#fvc)
+* [window添加透明框，检测视图／图层bounds](#mask)
+* [移除视图／图层的mask](#unmask)
+* [移除视图／图层的边框border](#unborder)
+* [预览.app查看组件样式](#visualize)
+* [手动单步查找一个View](#vs)
+* [为实例变量添加一个观察断点](#wivar)
+---
+* [打印一个视图的自动布局堆栈](#paltrace)
+* [打印View动画执行事件](#painm)
+* [在渲染过程打印图层树](#pca)
+* [打印View视图层级](#pviews)
+* [打印视图的tap事件](#taplog)
+* [打印ViewController结构](#pvc)
+* [打印tableView结构](#ptv)
+* [打印可见cell的结构](#pcells)
+* [打印一个实例的继承关系](#pclass)
+* [打印一个对象的内部结构](#pinternals)
+* [打印对象实例的名字和变量值](#pivar)
+* [打印一个Key的value通过表达式-valueForKeyPath:](#pkp)
+* [打印从一个特定的响应点开始打印剩余响应链](#presponder)
+
+
+
 ## alamborder
 Put a border around views with an ambiguous layout
 
