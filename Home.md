@@ -1,10 +1,13 @@
 # 安装：
-   1. brew update
-   2. brew install chisel
+    1. brew update
+    2. brew install chisel
+
 如果已经安装，可更新最新版本
-   brew upgrade chisel 
+    brew upgrade chisel 
+
 安装目录：
-   /usr/local/opt/chisel/libexec/fblldb.py
+    /usr/local/opt/chisel/libexec/fblldb.py
+
 配置`~/.lldbinit`
    command script import /usr/local/opt/chisel/libexec/fblldb.py
 
@@ -208,7 +211,16 @@ Options:
   --depth/-d \<depth>; Type: int; Print only to a given depth. 0 indicates infinite depth.
 
 Syntax: pviews [--up] [--depth=depth] \<aView>
-   
+   (lldb) pviews self.window
+     |<UIWindow: 0x7fd5b6816780; frame = (0 0; 375 667);    
+ gestureRecognizers = <NSArray: 0x7fd5b6817770>;
+    layer = <UIWindowLayer: 0x7fd5b68263f0>>
+     | <UILayoutContainerView: 0x7fd5b6941780; 
+    frame = (0 0; 375 667); autoresize = W+H; gestureRecognizers = <NSArray: 0x7fd5b694fc10>; layer = <CALayer: 0x7fd5b6931250>>
+     | <UINavigationTransitionView: 0x7fd5b6949620; frame = (0 0;             375 667); clipsToBounds = YES; 
+    autoresize = W+H; 
+layer = <CALayer: 0x7fd5b6946e20>>
+
 ## show    
 Show a view or layer.
 
