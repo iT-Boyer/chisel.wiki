@@ -1,15 +1,15 @@
 # 安装：
-    1. brew update
-    2. brew install chisel
+1. brew update
+2. brew install chisel
 
 如果已经安装，可更新最新版本
-    brew upgrade chisel 
+brew upgrade chisel 
 
 安装目录：
-    /usr/local/opt/chisel/libexec/fblldb.py
+/usr/local/opt/chisel/libexec/fblldb.py
 
 配置`~/.lldbinit`
-   command script import /usr/local/opt/chisel/libexec/fblldb.py
+command script import /usr/local/opt/chisel/libexec/fblldb.py
 
 # 命令行
 ## [打印视图层级](#pviews)
@@ -17,140 +17,140 @@
 Put a border around views with an ambiguous layout
 
 Options:
-  --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
-  --width/-w \<width>; Type: CGFloat; Desired width of border.
+    --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
+    --width/-w \<width>; Type: CGFloat; Desired width of border.
 
-Syntax: alamborder [--color=color] [--width=width]
+语法: alamborder [--color=color] [--width=width]
 
 ## alamunborder
 Removes the border around views with an ambiguous layout
 
-Syntax: alamunborder
+语法: alamunborder
 
 ## binside   
 Set a breakpoint for a relative address within the framework/library that's currently running. This does the work of finding the offset for the framework/library and sliding your address accordingly.
 
 Arguments: 
-  \<address>; Type: string; Address within the currently running framework to set a breakpoint on.
+\<address>; Type: string; Address within the currently running framework to set a breakpoint on.
 
-Syntax: binside \<address>
+语法: binside \<address>
 
 ## bmessage  
 Set a breakpoint for a selector on a class, even if the class itself doesn't override that selector. It walks the hierarchy until it finds a class that does implement the selector and sets a conditional breakpoint there.
 
 Arguments: 
-  \<expression>; Type: string; Expression to set a breakpoint on, e.g. "-[MyView setFrame:]", "+[MyView awesomeClassMethod]" or "-[0xabcd1234 setFrame:]"
+\<expression>; Type: string; Expression to set a breakpoint on, e.g. "-[MyView setFrame:]", "+[MyView awesomeClassMethod]" or "-[0xabcd1234 setFrame:]"
 
-Syntax: bmessage \<expression>
+语法: bmessage \<expression>
 
 ## border    
 Draws a border around \<viewOrLayer>. Color and width can be optionally provided.
 
 Arguments: 
-  \<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to border. NSViews must be layer-backed.
+\<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to border. NSViews must be layer-backed.
 
 Options:
-  --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
-  --width/-w \<width>; Type: CGFloat; Desired width of border.
+    --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
+    --width/-w \<width>; Type: CGFloat; Desired width of border.
 
-Syntax: border [--color=color] [--width=width] \<viewOrLayer>
+语法: border [--color=color] [--width=width] \<viewOrLayer>
 
 ## caflush
 Force Core Animation to flush. This will 'repaint' the UI but also may mess with ongoing animations.
 
-Syntax: caflush
+语法: caflush
 
 ## fa11y
 Find the views whose accessibility labels match labelRegex and puts the address of the first result on the clipboard.
 
 Arguments: 
-  \<labelRegex>; Type: string; The accessibility label regex to search the view hierarchy for.
+\<labelRegex>; Type: string; The accessibility label regex to search the view hierarchy for.
 
-Syntax: fa11y \<labelRegex>
+语法: fa11y \<labelRegex>
 
 ## flicker
 Quickly show and hide a view to quickly help visualize where it is.
 
 Arguments: 
-  \<viewOrLayer>; Type: UIView/NSView*; The view to flicker.
+\<viewOrLayer>; Type: UIView/NSView*; The view to flicker.
 
-Syntax: flicker \<viewOrLayer>
+语法: flicker \<viewOrLayer>
 
 ## fv
 Find the views whose class names match classNameRegex and puts the address of first on the clipboard.
 
 Arguments: 
-  \<classNameRegex>; Type: string; The view-class regex to search the view hierarchy for.
+\<classNameRegex>; Type: string; The view-class regex to search the view hierarchy for.
 
-Syntax: fv \<classNameRegex>
-  
+语法: fv \<classNameRegex>
+
 ## fvc 
 Find the view controllers whose class names match classNameRegex and puts the address of first on the clipboard.
 
 Options:
-  --name/-n \<classNameRegex>; Type: string; The view-controller-class regex to search the view controller hierarchy for.
-  --view/-v \<view>; Type: UIView; This function will print the View Controller that owns this view.
+    --name/-n \<classNameRegex>; Type: string; The view-controller-class regex to search the view controller hierarchy for.
+    --view/-v \<view>; Type: UIView; This function will print the View Controller that owns this view.
 
-Syntax: fvc [--name=classNameRegex] [--view=view]
+语法: fvc [--name=classNameRegex] [--view=view]
 
 ## hide  
 Hide a view or layer.
 
 Arguments: 
-  \<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to hide.
+\<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to hide.
 
-Syntax: hide \<viewOrLayer>
-   
+语法: hide \<viewOrLayer>
+
 ## mask
 Add a transparent rectangle to the window to reveal a possibly obscured or hidden view or layer's bounds
 
 Arguments: 
-  \<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to mask.
+\<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to mask.
 
 Options:
-  --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
-  --alpha/-a \<alpha>; Type: CGFloat; Desired alpha of mask.
+    --color/-c \<color>; Type: string; A color name such as 'red', 'green', 'magenta', etc.
+    --alpha/-a \<alpha>; Type: CGFloat; Desired alpha of mask.
 
-Syntax: mask [--color=color] [--alpha=alpha] \<viewOrLayer>
+语法: mask [--color=color] [--alpha=alpha] \<viewOrLayer>
 
 ## paltrace 
 Print the Auto Layout trace for the given view. Defaults to the key window.
 
 Arguments: 
-  \<view>; Type: UIView *; The view to print the Auto Layout trace for.
+\<view>; Type: UIView *; The view to print the Auto Layout trace for.
 
-Syntax: paltrace \<view>
+语法: paltrace \<view>
 
 ## panim
 Prints if the code is currently execution with a UIView animation block.
 
-Syntax: panim
+语法: panim
 
 ## pca       
 Print layer tree from the perspective of the render server.
 
-Syntax: pca
+语法: pca
 
 ## pcells    
 Print the visible cells of the highest table view in the hierarchy.
 
-Syntax: pcells
+语法: pcells
 
 ## pclass    
 Print the inheritance starting from an instance of any class.
 
 Arguments: 
-  \<object>; Type: id; The instance to examine.
+\<object>; Type: id; The instance to examine.
 
-Syntax: pclass \<object>
+语法: pclass \<object>
 
 ## pinternals
 Show the internals of an object by dereferencing it as a pointer.
 
 Arguments: 
-  \<object>; Type: id; Object expression to be evaluated.
+\<object>; Type: id; Object expression to be evaluated.
 
-Syntax: pinternals \<object>
+语法: pinternals \<object>
 
 ## pinvocation
 Print the stack frame, receiver, and arguments of the current invocation. It will fail to print all arguments if any arguments are variadic (varargs).
@@ -158,119 +158,123 @@ Print the stack frame, receiver, and arguments of the current invocation. It wil
 NOTE: Sadly this is currently only implemented on x86.
 
 Options:
-  --all/-a ; Specify to print the entire stack instead of just the current frame.
+    --all/-a ; Specify to print the entire stack instead of just the current frame.
 
-Syntax: pinvocation [--all]
+语法: pinvocation [--all]
 
 ## pivar 
 Print the value of an object's named instance variable.
 
 Arguments:
-  \<object>; Type: id; Object expression to be evaluated.
-  \<ivarName>; Type: ; Name of instance variable to print.
+\<object>; Type: id; Object expression to be evaluated.
+\<ivarName>; Type: ; Name of instance variable to print.
 
-Syntax: pivar \<object> \<ivarName>
-     
+语法: pivar \<object> \<ivarName>
+
 ## pkp  
 Print out the value of the key path expression using -valueForKeyPath:
 
 Arguments:
-  \<keypath>; Type: NSString *; The keypath to print
+\<keypath>; Type: NSString *; The keypath to print
 
-Syntax: pkp \<keypath>
-      
+语法: pkp \<keypath>
+
 ## presponder 
 Print the responder chain starting from a specific responder.
 
 Arguments:
-  \<startResponder>; Type: UIResponder *; The responder to use to start walking the chain.
+\<startResponder>; Type: UIResponder *; The responder to use to start walking the chain.
 
-Syntax: presponder \<startResponder>
+语法: presponder \<startResponder>
 
 ## ptv     
 Print the highest table view in the hierarchy.
 
-Syntax: ptv
-   
+语法: ptv
+
 ## pvc    
 Print the recursion description of \<aViewController>.
 
 Arguments:
-  \<aViewController>; Type: UIViewController*; The view controller to print the description of.
+\<aViewController>; Type: UIViewController*; The view controller to print the description of.
 
-Syntax: pvc \<aViewController>
-    
+语法: pvc \<aViewController>
+
 ## pviews  
 Print the recursion description of \<aView>.
+打印视图的层级结构：
 
-Arguments:
-  \<aView>; Type: UIView*/NSView*; The view to print the description of.
+Arguments 参数:
+    \<aView>; Type: UIView*/NSView*; The view to print the description of.
 
-Options:
-  --up/-u ; Print only the hierarchy directly above the view, up to its window.
-  --depth/-d \<depth>; Type: int; Print only to a given depth. 0 indicates infinite depth.
+Options 选项:
+    --up/-u ; Print only the hierarchy directly above the view, up to its window.
+    --depth/-d \<depth>; Type: int; Print only to a given depth. 0 indicates infinite depth.
 
-Syntax: pviews [--up] [--depth=depth] \<aView>
-   (lldb) pviews self.window
-     |<UIWindow: 0x7fd5b6816780; frame = (0 0; 375 667);    
- gestureRecognizers = <NSArray: 0x7fd5b6817770>;
-    layer = <UIWindowLayer: 0x7fd5b68263f0>>
-     | <UILayoutContainerView: 0x7fd5b6941780; 
-    frame = (0 0; 375 667); autoresize = W+H; gestureRecognizers = <NSArray: 0x7fd5b694fc10>; layer = <CALayer: 0x7fd5b6931250>>
-     | <UINavigationTransitionView: 0x7fd5b6949620; frame = (0 0;             375 667); clipsToBounds = YES; 
-    autoresize = W+H; 
+语法: pviews [--up] [--depth=depth] \<aView>
+
+```shell
+(lldb) pviews self.window
+|<UIWindow: 0x7fd5b6816780; frame = (0 0; 375 667);    
+gestureRecognizers = <NSArray: 0x7fd5b6817770>;
+layer = <UIWindowLayer: 0x7fd5b68263f0>>
+| <UILayoutContainerView: 0x7fd5b6941780; 
+frame = (0 0; 375 667); autoresize = W+H; gestureRecognizers = <NSArray: 0x7fd5b694fc10>; layer = <CALayer: 0x7fd5b6931250>>
+| <UINavigationTransitionView: 0x7fd5b6949620; frame = (0 0;             375 667); clipsToBounds = YES; 
+autoresize = W+H; 
 layer = <CALayer: 0x7fd5b6946e20>>
+```
 
 ## show    
 Show a view or layer.
 
 Arguments:
-  \<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to show.
+\<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to show.
 
-Syntax: show \<viewOrLayer>
-   
+语法: show \<viewOrLayer>
+
 ## taplog     
 Log tapped view to the console.
 
-Syntax: taplog
+语法: taplog
 
 ## unborder   
 Removes border around \<viewOrLayer>.
 
 Arguments:
-  \<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to unborder.
+\<viewOrLayer>; Type: UIView/NSView/CALayer *; The view/layer to unborder.
 
-Syntax: unborder \<viewOrLayer>
+语法: unborder \<viewOrLayer>
 
 ## unmask     
 Remove mask from a view or layer
 
 Arguments:
-  \<viewOrLayer>; Type: UIView/CALayer *; The view/layer to mask.
+\<viewOrLayer>; Type: UIView/CALayer *; The view/layer to mask.
 
-Syntax: unmask \<viewOrLayer>
+语法: unmask \<viewOrLayer>
 
 ## visualize  
 Open a UIImage, CGImageRef, UIView, or CALayer in Preview.app on your Mac.
 
 Arguments:
-  \<target>; Type: (id); The object to visualize.
+\<target>; Type: (id); The object to visualize.
 
-Syntax: visualize \<target>
+语法: visualize \<target>
 
 ## vs         
 Interactively search for a view by walking the hierarchy.
 
 Arguments:
-  \<view>; Type: UIView*; The view to border.
+\<view>; Type: UIView*; The view to border.
 
-Syntax: vs \<view>
+语法: vs \<view>
 
 ## wivar 
 Set a watchpoint for an object's instance variable.
 
 Arguments:
-  \<object>; Type: id; Object expression to be evaluated.
-  \<ivarName>; Type: ; Name of the instance variable to watch.
+\<object>; Type: id; Object expression to be evaluated.
+\<ivarName>; Type: ; Name of the instance variable to watch.
 
-Syntax: wivar \<object> \<ivarName>
+语法: wivar \<object> \<ivarName>
