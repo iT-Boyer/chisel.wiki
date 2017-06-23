@@ -10,9 +10,12 @@ brew upgrade chisel
 /usr/local/opt/chisel/libexec/fblldb.py
 ```
 
-配置`~/.lldbinit`
+新建`~/.lldbinit`文件
 ```shell
-command script import /usr/local/opt/chisel/libexec/fblldb.py
+#目录路径
+chiselDir=`pwd`/Util/chisel/fblldb.py
+command="command script import $chiselDir"
+echo $command >> ~/.lldbinit
 ```
 
 # 命令行
